@@ -1,0 +1,16 @@
+{
+    "name": "docker_pybullet",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "docker_pybullet",
+    "workspaceFolder": "/userdir",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python", // python
+                "mhutchie.git-graph", // Git Graph
+            ],
+            "settings": {
+            }
+        }
+    }
+}

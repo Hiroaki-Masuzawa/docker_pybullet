@@ -1,0 +1,24 @@
+version: '3'
+
+services:
+    docker_pybullet:
+        image: pybullet
+        environment:
+            - DISPLAY=$DISPLAY
+            - QT_X11_NO_MITSHM=1
+        volumes:
+            - ../.:/userdir
+            - /tmp/.X11-unix:/tmp/.X11-unix:rw
+            - /sys/fs/cgroup:/sys/fs/cgroup:ro
+        network_mode: "host"
+        command: sleep infinity
+        cap_add:
+            - SYS_ADMIN
+        security_opt:
+            - seccomp:unconfined
+        privileged: true
+        deploy:
+            resources:
+                reservations:
+                    devices:
+                        - capabilities: [gpu, compute, graphics, utility, display]
